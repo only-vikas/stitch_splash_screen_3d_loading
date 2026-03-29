@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@700,900,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;family=Inter:wght@100..900&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary": "#4f6700",
+              "inverse-on-surface": "#565554",
+              "surface-container-low": "#131313",
+              "on-secondary-container": "#f5ecff",
+              "surface-bright": "#2c2c2c",
+              "on-tertiary-fixed-variant": "#005762",
+              "error-container": "#b92902",
+              "primary": "#f3ffcc",
+              "inverse-surface": "#fcf8f8",
+              "on-secondary-fixed": "#410099",
+              "secondary": "#ad89ff",
+              "surface-container-high": "#201f1f",
+              "surface-dim": "#0e0e0e",
+              "secondary-dim": "#884cff",
+              "on-tertiary-container": "#004d57",
+              "secondary-container": "#6d12f2",
+              "surface-tint": "#f3ffcc",
+              "primary-fixed-dim": "#bbef00",
+              "tertiary-container": "#00e3fd",
+              "tertiary": "#81ecff",
+              "tertiary-fixed-dim": "#00d4ec",
+              "on-error-container": "#ffd2c8",
+              "on-error": "#450900",
+              "primary-dim": "#bbef00",
+              "surface": "#0e0e0e",
+              "on-surface": "#ffffff",
+              "on-primary-fixed": "#394b00",
+              "tertiary-dim": "#00d4ec",
+              "on-tertiary-fixed": "#003840",
+              "error": "#ff7351",
+              "surface-variant": "#262626",
+              "on-surface-variant": "#adaaaa",
+              "on-secondary-fixed-variant": "#6300e1",
+              "on-tertiary": "#005762",
+              "error-dim": "#d53d18",
+              "on-background": "#ffffff",
+              "on-secondary": "#290067",
+              "on-primary-container": "#485e00",
+              "outline-variant": "#494847",
+              "secondary-fixed-dim": "#cfb9ff",
+              "surface-container-highest": "#262626",
+              "outline": "#777575",
+              "surface-container-lowest": "#000000",
+              "primary-fixed": "#c7fe00",
+              "surface-container": "#1a1919",
+              "primary-container": "#c7fe00",
+              "tertiary-fixed": "#00e3fd",
+              "background": "#0e0e0e",
+              "inverse-primary": "#4f6700",
+              "secondary-fixed": "#dbc9ff",
+              "on-primary-fixed-variant": "#516900"
+            },
+            fontFamily: {
+              "headline": ["Clash Display", "sans-serif"],
+              "body": ["DM Sans", "sans-serif"],
+              "label": ["JetBrains Mono", "monospace"],
+              "mono": ["JetBrains Mono", "monospace"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .noise-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.04;
+        }
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(200, 255, 0, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(200, 255, 0, 0.03) 1px, transparent 1px);
+        }
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(200, 255, 0, 0.1);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body overflow-x-hidden selection:bg-primary selection:text-on-primary">
+<div class="fixed inset-0 noise-overlay pointer-events-none z-[9999]"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-transparent backdrop-blur-xl shadow-[0_0_40px_rgba(200,255,0,0.06)]">
+<div class="flex justify-between items-center px-12 py-6 w-full max-w-[1920px] mx-auto">
+<div class="text-3xl font-black text-[#C8FF00] tracking-[-0.04em] font-headline uppercase">FORGEFIT</div>
+<nav class="hidden md:flex items-center space-x-12">
+<a class="text-[#C8FF00] border-b-2 border-[#C8FF00] pb-1 font-headline tracking-tighter uppercase text-sm" href="#">LIBRARY</a>
+<a class="text-white/60 hover:text-white transition-colors font-headline tracking-tighter uppercase text-sm" href="#">COACHING</a>
+<a class="text-white/60 hover:text-white transition-colors font-headline tracking-tighter uppercase text-sm" href="#">STATS</a>
+</nav>
+<div class="flex items-center gap-6">
+<button class="hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined text-[#C8FF00] text-3xl" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-20">
+<!-- Hero Section -->
+<section class="px-12 mb-16">
+<div class="max-w-4xl mx-auto text-center space-y-12">
+<h1 class="text-7xl font-headline font-black tracking-tighter uppercase leading-[0.9] text-white">
+                    ULTRAVIOLET <br/><span class="text-[#C8FF00]">LIBRARY</span>
+</h1>
+<div class="relative w-full group">
+<div class="absolute inset-0 bg-primary/20 blur-3xl opacity-0 group-focus-within:opacity-100 transition-opacity duration-500"></div>
+<div class="relative flex items-center glass-panel p-2">
+<span class="material-symbols-outlined text-white/40 ml-6 text-3xl" data-icon="search">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-2xl font-body py-6 px-6 placeholder:text-white/20 text-white" placeholder="Search exercises..." type="text"/>
+<button class="mr-4 p-4 hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-[#C8FF00]" data-icon="mic">mic</span>
+</button>
+</div>
+<div class="flex justify-start mt-4 gap-4 px-2">
+<span class="text-xs font-mono text-white/30 tracking-widest uppercase">SUGGESTED:</span>
+<span class="text-xs font-mono text-[#C8FF00] tracking-widest uppercase cursor-pointer hover:underline">BENCH PRESS</span>
+<span class="text-xs font-mono text-[#C8FF00] tracking-widest uppercase cursor-pointer hover:underline">DEADLIFT</span>
+<span class="text-xs font-mono text-[#C8FF00] tracking-widest uppercase cursor-pointer hover:underline">LEG DAY</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Filter Chips -->
+<section class="px-12 mb-20 overflow-x-auto">
+<div class="flex flex-nowrap items-center gap-4 max-w-[1920px] mx-auto pb-4 scrollbar-hide">
+<span class="text-xs font-mono text-white/40 tracking-widest uppercase mr-4">FILTERS //</span>
+<!-- Muscle Groups -->
+<button class="px-6 py-2 border border-[#C8FF00] bg-[#C8FF00] text-on-primary font-mono text-[10px] tracking-widest uppercase whitespace-nowrap">CHEST</button>
+<button class="px-6 py-2 border border-white/10 hover:border-[#C8FF00]/40 transition-colors font-mono text-[10px] tracking-widest uppercase whitespace-nowrap text-white/60">BACK</button>
+<button class="px-6 py-2 border border-white/10 hover:border-[#C8FF00]/40 transition-colors font-mono text-[10px] tracking-widest uppercase whitespace-nowrap text-white/60">LEGS</button>
+<button class="px-6 py-2 border border-white/10 hover:border-[#C8FF00]/40 transition-colors font-mono text-[10px] tracking-widest uppercase whitespace-nowrap text-white/60">SHOULDERS</button>
+<div class="w-px h-6 bg-white/10 mx-4"></div>
+<!-- Equipment -->
+<button class="px-6 py-2 border border-white/10 hover:border-[#C8FF00]/40 transition-colors font-mono text-[10px] tracking-widest uppercase whitespace-nowrap text-white/60">BARBELL</button>
+<button class="px-6 py-2 border border-white/10 hover:border-[#C8FF00]/40 transition-colors font-mono text-[10px] tracking-widest uppercase whitespace-nowrap text-white/60">DUMBBELL</button>
+<button class="px-6 py-2 border border-white/10 hover:border-[#C8FF00]/40 transition-colors font-mono text-[10px] tracking-widest uppercase whitespace-nowrap text-white/60">MACHINE</button>
+<div class="w-px h-6 bg-white/10 mx-4"></div>
+<!-- Difficulty -->
+<button class="px-6 py-2 border border-white/10 hover:border-[#C8FF00]/40 transition-colors font-mono text-[10px] tracking-widest uppercase whitespace-nowrap text-white/60">BEGINNER</button>
+<button class="px-6 py-2 border border-white/10 hover:border-[#C8FF00]/40 transition-colors font-mono text-[10px] tracking-widest uppercase whitespace-nowrap text-white/60">ELITE</button>
+</div>
+</section>
+<!-- Masonry Grid (Simulated with columns) -->
+<section class="px-12 max-w-[1920px] mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="flip-card h-[500px] group perspective-1000">
+<div class="flip-card-inner relative w-full h-full">
+<!-- Front -->
+<div class="flip-card-front absolute inset-0 glass-panel overflow-hidden flex flex-col">
+<div class="h-3/5 bg-surface-container-low relative flex items-center justify-center">
+<img alt="bench press" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity" data-alt="Dynamic shot of a chrome barbell with heavy plates in a dark atmospheric gym with neon lime lighting accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcyEBsqqfvIKZhX0CTibtlz7tzOJRSO22dlTIgBPALiQ4LHoDABUHApDiqSJJxtMo4yB9Bi3PoBKbSM3feubE1tE06oWquK1g8R7TBxOvpjK-kWva0QVXOTQruW0NY34DaixNDIW0nrRdge8JzyGZE9pI9XXfD-xkYMDXi4AqQEtkS22Vlb3TMi2cX7voockztVMjOhyU5OlG4EKjhwxQSd61EOs_rBRNUGAb5BCuauF6GxxPaiwi5ed7A8f-oYPq_SFcjLtZxrMeS"/>
+<div class="relative z-10 w-32 h-48 opacity-80">
+<svg class="w-full h-full text-white/20" viewbox="0 0 100 200">
+<path d="M50 20 L40 40 L60 40 Z" fill="currentColor"></path>
+<rect fill="currentColor" height="50" width="20" x="40" y="45"></rect>
+<!-- Highlighted Muscle -->
+<rect fill="#C8FF00" height="15" width="10" x="35" y="50"></rect>
+<rect fill="#C8FF00" height="15" width="10" x="55" y="50"></rect>
+</svg>
+</div>
+<div class="absolute top-4 right-4 font-mono text-[10px] text-[#C8FF00] tracking-widest bg-black/60 px-2 py-1">TS-01</div>
+</div>
+<div class="flex-1 p-8 flex flex-col justify-between">
+<div class="space-y-2">
+<h3 class="text-3xl font-headline font-black tracking-tight uppercase">INCLINE BENCH</h3>
+<p class="text-xs font-mono text-white/40 tracking-widest uppercase">PRIMARY: CHEST (UPPER)</p>
+</div>
+<div class="flex justify-between items-end">
+<div class="text-[10px] font-mono text-white/60 uppercase tracking-widest">BARBELL</div>
+<span class="material-symbols-outlined text-[#C8FF00]" data-icon="add_circle">add_circle</span>
+</div>
+</div>
+</div>
+<!-- Back -->
+<div class="flip-card-back absolute inset-0 glass-panel bg-black/90 p-8 flex flex-col justify-between border-[#C8FF00]/40 border-2">
+<div class="space-y-6">
+<div class="flex justify-between items-start">
+<h3 class="text-2xl font-headline font-black text-[#C8FF00] uppercase tracking-tighter">DATA SHEET</h3>
+<span class="text-[10px] font-mono text-white/40">v2.026</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<div class="text-[10px] font-mono text-white/40 mb-1 uppercase tracking-widest">SECONDARY</div>
+<div class="text-sm font-body text-white uppercase">Triceps, Delts</div>
+</div>
+<div>
+<div class="text-[10px] font-mono text-white/40 mb-1 uppercase tracking-widest">DIFFICULTY</div>
+<div class="text-sm font-body text-white uppercase">Intermediate</div>
+</div>
+</div>
+<div class="pt-6 border-t border-white/10">
+<div class="text-[10px] font-mono text-[#C8FF00] mb-2 uppercase tracking-widest">OPTIMIZED VOLUME</div>
+<div class="text-4xl font-mono text-white">4 <span class="text-xs text-white/40">SETS</span> × 10 <span class="text-xs text-white/40">REPS</span></div>
+</div>
+</div>
+<button class="w-full bg-[#C8FF00] py-4 text-on-primary font-mono text-xs font-black tracking-widest uppercase hover:shadow-[0_0_20px_rgba(200,255,0,0.4)] transition-all">
+                                + ADD TO WORKOUT
+                            </button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="flip-card h-[500px] group perspective-1000">
+<div class="flip-card-inner relative w-full h-full">
+<div class="flip-card-front absolute inset-0 glass-panel overflow-hidden flex flex-col">
+<div class="h-3/5 bg-surface-container-low relative flex items-center justify-center">
+<img alt="deadlift" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity" data-alt="Extreme close-up of chalk-covered hands gripping a powerlifting bar with dramatic dark studio lighting and cold blue highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIWri4d-RVb6W_8LCnndUp7TgmjSQFgF0vjz-Pls7We-4Ii4AvXuptICC-GIbtWbYoBeP9PUTZwoH7JMAjKIFSqeRr1mm0j_sdurPu2QFIWSED_IkGv7OZOuZdUUujLfQvyBj3_pTosCuiFXGZZ_NY_dVq1QPOeyyoCGIV3qThKMP7Q0ZxIO7Qw-An-ZMTTS9oxJsbv4T7R8JCvbXwM8NhqtO7st2st7a8q5d8806hHQ6_ccUYTauE8cWE1Af4L_DkL6244fLzDt2h"/>
+<div class="relative z-10 w-32 h-48 opacity-80">
+<svg class="w-full h-full text-white/20" viewbox="0 0 100 200">
+<path d="M50 20 L40 40 L60 40 Z" fill="currentColor"></path>
+<rect fill="currentColor" height="50" width="20" x="40" y="45"></rect>
+<!-- Highlighted Muscle: Back -->
+<rect fill="#C8FF00" height="30" width="16" x="42" y="55"></rect>
+</svg>
+</div>
+<div class="absolute top-4 right-4 font-mono text-[10px] text-[#C8FF00] tracking-widest bg-black/60 px-2 py-1">TS-02</div>
+</div>
+<div class="flex-1 p-8 flex flex-col justify-between">
+<div class="space-y-2">
+<h3 class="text-3xl font-headline font-black tracking-tight uppercase">CONVENTIONAL DEAD</h3>
+<p class="text-xs font-mono text-white/40 tracking-widest uppercase">PRIMARY: POSTERIOR CHAIN</p>
+</div>
+<div class="flex justify-between items-end">
+<div class="text-[10px] font-mono text-white/60 uppercase tracking-widest">BARBELL</div>
+<span class="material-symbols-outlined text-[#C8FF00]" data-icon="add_circle">add_circle</span>
+</div>
+</div>
+</div>
+<div class="flip-card-back absolute inset-0 glass-panel bg-black/90 p-8 flex flex-col justify-between border-[#C8FF00]/40 border-2">
+<div class="space-y-6">
+<div class="flex justify-between items-start">
+<h3 class="text-2xl font-headline font-black text-[#C8FF00] uppercase tracking-tighter">DATA SHEET</h3>
+<span class="text-[10px] font-mono text-white/40">v2.026</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<div class="text-[10px] font-mono text-white/40 mb-1 uppercase tracking-widest">SECONDARY</div>
+<div class="text-sm font-body text-white uppercase">Hamstrings, Glutes</div>
+</div>
+<div>
+<div class="text-[10px] font-mono text-white/40 mb-1 uppercase tracking-widest">DIFFICULTY</div>
+<div class="text-sm font-body text-white uppercase">Advanced</div>
+</div>
+</div>
+<div class="pt-6 border-t border-white/10">
+<div class="text-[10px] font-mono text-[#C8FF00] mb-2 uppercase tracking-widest">OPTIMIZED VOLUME</div>
+<div class="text-4xl font-mono text-white">3 <span class="text-xs text-white/40">SETS</span> × 5 <span class="text-xs text-white/40">REPS</span></div>
+</div>
+</div>
+<button class="w-full bg-[#C8FF00] py-4 text-on-primary font-mono text-xs font-black tracking-widest uppercase">
+                                + ADD TO WORKOUT
+                            </button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="flip-card h-[500px] group perspective-1000">
+<div class="flip-card-inner relative w-full h-full">
+<div class="flip-card-front absolute inset-0 glass-panel overflow-hidden flex flex-col">
+<div class="h-3/5 bg-surface-container-low relative flex items-center justify-center">
+<img alt="squats" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity" data-alt="Low angle shot of a power rack with intense lime spotlighting, creating dramatic long shadows on the dark gym floor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv6zqtUVECuDScuOYoRrydj53FY-GpStW7V3LXCb8dm6owFtaxMZrarzW5NUrYeu3k6gcHpG-AlJIGct2CykMEKcv9hhSZIqXkNP3eh0TFuCiCVX4wOfhiZreb7gsFuwN5oa7kc3Tnehp04yxtLlyvQyhQeoyQgg1CdN2BuTi69kGrZbdXGaePVq_ri_Ucn3JnU4ZL0qTmceiJiBUA60HbY4Jr_Y8LlFEZ6Y4n_Digw6PXuaQIxqcoBG1QItND5sutVXcCRFTxvETb"/>
+<div class="relative z-10 w-32 h-48 opacity-80">
+<svg class="w-full h-full text-white/20" viewbox="0 0 100 200">
+<path d="M50 20 L40 40 L60 40 Z" fill="currentColor"></path>
+<rect fill="currentColor" height="50" width="20" x="40" y="45"></rect>
+<!-- Highlighted Muscle: Legs -->
+<rect fill="#C8FF00" height="40" width="10" x="38" y="100"></rect>
+<rect fill="#C8FF00" height="40" width="10" x="52" y="100"></rect>
+</svg>
+</div>
+<div class="absolute top-4 right-4 font-mono text-[10px] text-[#C8FF00] tracking-widest bg-black/60 px-2 py-1">TS-03</div>
+</div>
+<div class="flex-1 p-8 flex flex-col justify-between">
+<div class="space-y-2">
+<h3 class="text-3xl font-headline font-black tracking-tight uppercase">HIGH-BAR SQUAT</h3>
+<p class="text-xs font-mono text-white/40 tracking-widest uppercase">PRIMARY: QUADRICEPS</p>
+</div>
+<div class="flex justify-between items-end">
+<div class="text-[10px] font-mono text-white/60 uppercase tracking-widest">BARBELL</div>
+<span class="material-symbols-outlined text-[#C8FF00]" data-icon="add_circle">add_circle</span>
+</div>
+</div>
+</div>
+<div class="flip-card-back absolute inset-0 glass-panel bg-black/90 p-8 flex flex-col justify-between border-[#C8FF00]/40 border-2">
+<div class="space-y-6">
+<div class="flex justify-between items-start">
+<h3 class="text-2xl font-headline font-black text-[#C8FF00] uppercase tracking-tighter">DATA SHEET</h3>
+<span class="text-[10px] font-mono text-white/40">v2.026</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<div class="text-[10px] font-mono text-white/40 mb-1 uppercase tracking-widest">SECONDARY</div>
+<div class="text-sm font-body text-white uppercase">Core, Adductors</div>
+</div>
+<div>
+<div class="text-[10px] font-mono text-white/40 mb-1 uppercase tracking-widest">DIFFICULTY</div>
+<div class="text-sm font-body text-white uppercase">Intermediate</div>
+</div>
+</div>
+<div class="pt-6 border-t border-white/10">
+<div class="text-[10px] font-mono text-[#C8FF00] mb-2 uppercase tracking-widest">OPTIMIZED VOLUME</div>
+<div class="text-4xl font-mono text-white">5 <span class="text-xs text-white/40">SETS</span> × 5 <span class="text-xs text-white/40">REPS</span></div>
+</div>
+</div>
+<button class="w-full bg-[#C8FF00] py-4 text-on-primary font-mono text-xs font-black tracking-widest uppercase">
+                                + ADD TO WORKOUT
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="relative w-full py-20 bg-[#080808] border-t border-white/5 grid-bg overflow-hidden">
+<div class="flex flex-col items-center justify-center w-full px-20 relative z-10">
+<h2 class="text-[180px] md:text-[240px] font-black text-white/5 font-headline leading-none tracking-tighter uppercase mb-12 select-none">
+                FORGEFIT
+            </h2>
+<div class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-12 mb-20">
+<div class="space-y-6">
+<h4 class="text-[#C8FF00] font-mono text-xs tracking-[0.3em] uppercase">SYSTEM LINKS</h4>
+<ul class="space-y-3">
+<li><a class="text-white/40 hover:text-[#C8FF00] transition-all duration-500 font-mono text-xs uppercase tracking-widest" href="#">NEURAL_LINK_SYNC</a></li>
+<li><a class="text-white/40 hover:text-[#C8FF00] transition-all duration-500 font-mono text-xs uppercase tracking-widest" href="#">RECOVERY_PROTOCOL</a></li>
+<li><a class="text-white/40 hover:text-[#C8FF00] transition-all duration-500 font-mono text-xs uppercase tracking-widest" href="#">EXERCISE_DATA</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="text-[#C8FF00] font-mono text-xs tracking-[0.3em] uppercase">LEGAL</h4>
+<ul class="space-y-3">
+<li><a class="text-white/40 hover:text-[#C8FF00] transition-all duration-500 font-mono text-xs uppercase tracking-widest" href="#">PRIVACY</a></li>
+<li><a class="text-white/40 hover:text-[#C8FF00] transition-all duration-500 font-mono text-xs uppercase tracking-widest" href="#">TERMS</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="text-[#C8FF00] font-mono text-xs tracking-[0.3em] uppercase">COMMUNITY</h4>
+<div class="flex gap-4">
+<a class="w-10 h-10 border border-white/10 flex items-center justify-center hover:border-[#C8FF00] transition-colors" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="public">public</span>
+</a>
+<a class="w-10 h-10 border border-white/10 flex items-center justify-center hover:border-[#C8FF00] transition-colors" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="share">share</span>
+</a>
+<a class="w-10 h-10 border border-white/10 flex items-center justify-center hover:border-[#C8FF00] transition-colors" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="smart_toy">smart_toy</span>
+</a>
+</div>
+</div>
+</div>
+<div class="w-full border-t border-white/5 pt-10 flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="font-mono text-[10px] text-white/40 uppercase tracking-[0.3em]">© 2026 FORGEFIT KINETIC VOID. ALL RIGHTS RESERVED.</span>
+<span class="font-mono text-[10px] text-white/40 uppercase tracking-[0.3em]">BUILT AT KINETIC UNIVERSITY</span>
+</div>
+</div>
+</footer>
+</body></html>

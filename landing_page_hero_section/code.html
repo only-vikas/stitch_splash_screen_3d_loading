@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ForgeFit | Personal Workout OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @font-face {
+            font-family: 'Clash Display';
+            src: url('https://api.fontshare.com/v2/css?f[]=clash-display@700,600,500&display=swap');
+        }
+
+        body {
+            background-color: #080808;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .clash-display { font-family: 'Clash Display', sans-serif; }
+        .jetbrains-mono { font-family: 'JetBrains Mono', monospace; }
+        .space-grotesk { font-family: 'Space Grotesk', sans-serif; }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3%3Ffilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(200, 255, 0, 0.1);
+        }
+
+        .kinetic-glow {
+            box-shadow: 0 0 40px rgba(200, 255, 0, 0.06);
+        }
+
+        .magnetic-hover:hover {
+            transform: translate(var(--mx, 0), var(--my, 0));
+            transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .floating-stat {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.3s; }
+        .stagger-3 { animation-delay: 0.5s; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #080808; }
+        ::-webkit-scrollbar-thumb { background: #1a1a1a; }
+        ::-webkit-scrollbar-thumb:hover { background: #C8FF00; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#C8FF00",
+                        "surface": "#080808",
+                        "surface-container-low": "#0F0F0F",
+                        "surface-container-high": "#141414",
+                        "secondary": "#7B2FFF",
+                        "tertiary": "#00E5FF",
+                        "error": "#FF3131",
+                        "outline-variant": "rgba(255, 255, 255, 0.15)"
+                    },
+                    fontFamily: {
+                        "headline": ["Clash Display", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Space Grotesk", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface selection:bg-primary selection:text-surface">
+<div class="noise-overlay"></div>
+<!-- Navigation -->
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 w-full h-20">
+<!-- Brand -->
+<div class="flex items-center gap-2 group cursor-pointer">
+<span class="text-[#C8FF00] font-black text-4xl tracking-tighter italic">FF</span>
+<span class="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-sm text-white/40 group-hover:text-primary transition-colors">ForgeFit</span>
+</div>
+<!-- Desktop Nav Pill -->
+<nav class="hidden md:flex bg-white/5 dark:bg-black/40 backdrop-blur-xl rounded-full px-6 py-2 border border-white/10 items-center gap-8 shadow-[0_0_20px_rgba(200,255,0,0.1)]">
+<a class="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-sm text-[#C8FF00] relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-[#C8FF00]" href="#">Train</a>
+<a class="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-sm text-white/60 hover:text-white transition-colors duration-300" href="#">Progress</a>
+<a class="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-sm text-white/60 hover:text-white transition-colors duration-300" href="#">Plans</a>
+<a class="font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-sm text-white/60 hover:text-white transition-colors duration-300" href="#">AI Coach</a>
+</nav>
+<!-- CTA -->
+<div class="flex items-center gap-4">
+<button class="bg-[#C8FF00] text-black font-['Space_Grotesk'] font-bold tracking-tighter uppercase text-sm px-6 py-2 rounded-full hover:scale-105 hover:shadow-[0_0_15px_#C8FF00] transition-all duration-200 magnetic-hover">
+                START NOW
+            </button>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</header>
+<!-- Hero Section -->
+<main class="relative min-h-screen w-full flex flex-col md:flex-row items-center overflow-hidden">
+<!-- Background Radial Glow -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+<!-- Left Content (55%) -->
+<section class="relative z-10 w-full md:w-[55%] h-full flex flex-col justify-center px-8 md:px-24 pt-32 md:pt-0">
+<div class="space-y-2 mb-6">
+<p class="jetbrains-mono text-sm tracking-[0.3em] text-white/40 uppercase">PERSONAL WORKOUT OS</p>
+<h1 class="clash-display text-7xl md:text-[120px] font-bold text-white leading-[0.9] tracking-[-0.04em] uppercase">
+                    FORGE YOUR<br/>
+<span class="text-primary italic">LIMITS</span>
+</h1>
+</div>
+<p class="font-body text-lg md:text-xl text-white/60 max-w-xl mb-10 leading-relaxed">
+                The most intelligent workout management system built for athletes who refuse average. Precision tracking meets AI-driven performance optimization.
+            </p>
+<div class="flex flex-wrap gap-6 mb-16">
+<button class="bg-primary text-surface px-10 py-5 jetbrains-mono font-bold text-sm tracking-widest hover:shadow-[0_0_30px_rgba(200,255,0,0.3)] transition-all">
+                    GET STARTED
+                </button>
+<button class="border border-white/20 text-white px-10 py-5 jetbrains-mono font-bold text-sm tracking-widest hover:bg-white hover:text-surface transition-all">
+                    WATCH DEMO
+                </button>
+</div>
+<!-- Micro Stats -->
+<div class="grid grid-cols-3 gap-8 border-t border-white/5 pt-8">
+<div>
+<p class="jetbrains-mono text-xl font-bold text-white">2,400+</p>
+<p class="jetbrains-mono text-[10px] text-white/40 tracking-widest uppercase mt-1">Exercises</p>
+</div>
+<div>
+<p class="jetbrains-mono text-xl font-bold text-white">98%</p>
+<p class="jetbrains-mono text-[10px] text-white/40 tracking-widest uppercase mt-1">Retention</p>
+</div>
+<div>
+<p class="jetbrains-mono text-xl font-bold text-white">4.9★</p>
+<p class="jetbrains-mono text-[10px] text-white/40 tracking-widest uppercase mt-1">Rating</p>
+</div>
+</div>
+</section>
+<!-- Right Content (45%) - 3D/Visual Scene -->
+<section class="relative w-full md:w-[45%] h-[614px] md:h-screen flex items-center justify-center p-8">
+<div class="relative w-full h-full flex items-center justify-center">
+<!-- Anatomical Placeholder SVG Wireframe -->
+<div class="relative w-[400px] h-[600px] opacity-80 group">
+<img class="w-full h-full object-contain filter grayscale invert brightness-50 contrast-125" data-alt="3D low-poly wireframe silhouette of a muscular human athletic body, glowing electric lime edges on dark background, technical hud style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD635HkdRfD11cEtXxZakn3306RrKUgf63tWSFzlTVwER-mnma-3U9vELdi9P8nvREcGtVh1d0wZUA_Ando2hX0aTwUxHw23fvjh_Q3EAm8PnX_9J6-OAQw60VIoMZQXhBeHvnnpsTea8RkvMJINn23Z6tzR3407oaH_1chR82XKvMdKU1-vYBOOVR3tfZ7UIPGmCRt6DyDa9chsC5h_CKTcit_r-nH9hKl2wgwbbNDzlRApABUwMLh5MXYY4EPgHEWpV854CjuM4Tw"/>
+<!-- Orbiting Glass Cards -->
+<!-- Card 1: Chest Day -->
+<div class="absolute top-[10%] -left-10 glass-panel p-4 w-40 floating-stat stagger-1 kinetic-glow">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="fitness_center">fitness_center</span>
+<span class="jetbrains-mono text-[8px] text-white/40">TECH_SPEC</span>
+</div>
+<p class="jetbrains-mono text-xs font-bold text-white mb-1">CHEST DAY</p>
+<div class="h-1 w-full bg-white/5 overflow-hidden">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+<p class="jetbrains-mono text-[9px] text-primary mt-2">85% VOL LOAD</p>
+</div>
+<!-- Card 2: KCAL -->
+<div class="absolute top-[40%] -right-12 glass-panel p-4 w-36 floating-stat stagger-2 kinetic-glow" style="animation-duration: 7s;">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="local_fire_department">local_fire_department</span>
+<span class="jetbrains-mono text-[8px] text-white/40">LIVE_DATA</span>
+</div>
+<p class="jetbrains-mono text-lg font-bold text-white">742</p>
+<p class="jetbrains-mono text-[9px] text-white/40 uppercase">KCAL BURNED</p>
+</div>
+<!-- Card 3: Streak -->
+<div class="absolute bottom-[20%] left-0 glass-panel p-4 w-44 floating-stat stagger-3 kinetic-glow" style="animation-duration: 8s;">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full border border-primary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xs" data-icon="bolt">bolt</span>
+</div>
+<div>
+<p class="jetbrains-mono text-xs font-bold text-white">7-DAY STREAK</p>
+<div class="flex gap-1 mt-1">
+<div class="w-2 h-2 bg-primary"></div>
+<div class="w-2 h-2 bg-primary"></div>
+<div class="w-2 h-2 bg-primary"></div>
+<div class="w-2 h-2 bg-primary"></div>
+<div class="w-2 h-2 bg-primary"></div>
+<div class="w-2 h-2 bg-primary"></div>
+<div class="w-2 h-2 bg-primary animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 4: Recovery -->
+<div class="absolute top-[70%] -right-8 glass-panel p-4 w-32 floating-stat kinetic-glow" style="animation-duration: 5s;">
+<p class="jetbrains-mono text-[8px] text-tertiary mb-1 uppercase tracking-tighter">RECOVERY STATUS</p>
+<p class="jetbrains-mono text-sm font-bold text-white uppercase">OPTIMAL</p>
+<div class="mt-2 flex gap-0.5">
+<div class="h-4 w-1 bg-tertiary"></div>
+<div class="h-4 w-1 bg-tertiary"></div>
+<div class="h-4 w-1 bg-tertiary"></div>
+<div class="h-4 w-1 bg-tertiary/20"></div>
+</div>
+</div>
+<!-- Card 5: PR -->
+<div class="absolute top-[25%] left-1/2 -translate-x-1/2 glass-panel px-3 py-1 flex items-center gap-2 border-error/30 floating-stat" style="animation-duration: 9s;">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+<p class="jetbrains-mono text-[10px] font-bold text-white">NEW PR: 225LB BENCH</p>
+</div>
+<!-- Card 6: AI Status -->
+<div class="absolute bottom-[5%] right-10 glass-panel p-3 flex items-center gap-3 border-secondary/30 floating-stat" style="animation-duration: 10s;">
+<span class="material-symbols-outlined text-secondary text-base" data-icon="psychology">psychology</span>
+<div>
+<p class="jetbrains-mono text-[8px] text-white/40">AI COACH</p>
+<p class="jetbrains-mono text-[10px] text-white font-medium">ADJUSTING VOLUME...</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 z-20">
+<span class="jetbrains-mono text-[10px] text-white/40 tracking-[0.4em] uppercase">SCROLL TO EXPLORE</span>
+<div class="w-[1px] h-12 bg-gradient-to-b from-primary to-transparent animate-bounce"></div>
+</div>
+</main>
+<!-- Footer Mockup -->
+<footer class="bg-[#080808] w-full py-12 border-t border-white/5">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center px-8 gap-4">
+<div class="text-[#C8FF00] font-bold jetbrains-mono">FORGEFIT.2026</div>
+<p class="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.2em] text-white/30">
+                ©2026 FORGEFIT. PRECISION ENGINEERED.
+            </p>
+<div class="flex gap-8">
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.2em] text-white/30 hover:text-[#C8FF00] transition-colors" href="#">Privacy</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.2em] text-white/30 hover:text-[#C8FF00] transition-colors" href="#">Terms</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.2em] text-white/30 hover:text-[#C8FF00] transition-colors" href="#">API</a>
+<a class="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.2em] text-white/30 hover:text-[#C8FF00] transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Magnetic Hover Effect
+        document.querySelectorAll('.magnetic-hover').forEach(button => {
+            button.addEventListener('mousemove', e => {
+                const rect = button.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                button.style.setProperty('--mx', `${x * 0.3}px`);
+                button.style.setProperty('--my', `${y * 0.3}px`);
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.setProperty('--mx', '0px');
+                button.style.setProperty('--my', '0px');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&amp;family=JetBrains+Mono:wght@400;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-high": "#201f1f",
+                        "primary": "#c8ff00",
+                        "on-secondary-fixed": "#410099",
+                        "secondary-container": "#6d12f2",
+                        "on-error-container": "#ffd2c8",
+                        "on-primary-fixed": "#394b00",
+                        "secondary-fixed": "#dbc9ff",
+                        "surface-variant": "#262626",
+                        "on-tertiary-fixed-variant": "#005762",
+                        "error-dim": "#d53d18",
+                        "on-secondary-container": "#f5ecff",
+                        "inverse-on-surface": "#565554",
+                        "surface-tint": "#f3ffcc",
+                        "secondary": "#ad89ff",
+                        "on-secondary": "#290067",
+                        "inverse-surface": "#fcf8f8",
+                        "secondary-fixed-dim": "#cfb9ff",
+                        "error-container": "#b92902",
+                        "outline-variant": "#494847",
+                        "on-secondary-fixed-variant": "#6300e1",
+                        "on-surface-variant": "#adaaaa",
+                        "surface-container-highest": "#262626",
+                        "tertiary-dim": "#00d4ec",
+                        "inverse-primary": "#4f6700",
+                        "tertiary": "#81ecff",
+                        "tertiary-container": "#00e3fd",
+                        "surface": "#080808",
+                        "on-tertiary": "#005762",
+                        "on-error": "#450900",
+                        "primary-dim": "#bbef00",
+                        "outline": "#777575",
+                        "on-primary": "#4f6700",
+                        "tertiary-fixed": "#00e3fd",
+                        "surface-bright": "#2c2c2c",
+                        "error": "#ff3131",
+                        "on-background": "#ffffff",
+                        "tertiary-fixed-dim": "#00d4ec",
+                        "surface-dim": "#080808",
+                        "on-primary-container": "#485e00",
+                        "surface-container-lowest": "#000000",
+                        "primary-fixed-dim": "#bbef00",
+                        "on-tertiary-container": "#004d57",
+                        "on-primary-fixed-variant": "#516900",
+                        "secondary-dim": "#884cff",
+                        "surface-container-low": "#0f0f0f",
+                        "primary-container": "#c7fe00",
+                        "background": "#080808",
+                        "surface-container": "#141414",
+                        "primary-fixed": "#c7fe00",
+                        "on-surface": "#ffffff",
+                        "on-tertiary-fixed": "#003840"
+                    },
+                    fontFamily: {
+                        "headline": ["Clash Display", "sans-serif"],
+                        "body": ["DM Sans", "sans-serif"],
+                        "label": ["JetBrains Mono", "monospace"],
+                        "nav": ["Clash Display", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            opacity: 0.04;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .magnetic-hover:hover {
+            transform: scale(1.02) translateX(4px);
+        }
+        .glass-hud {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(200, 255, 0, 0.1);
+        }
+        .tonal-shift-only {
+            background: linear-gradient(180deg, #080808 0%, #0f0f0f 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body overflow-x-hidden selection:bg-primary selection:text-surface">
+<div class="noise-overlay"></div>
+<!-- SIDE NAV BAR -->
+<aside class="fixed left-0 top-0 h-full z-40 flex flex-col justify-between py-8 h-screen w-64 border-r border-[#141414] bg-[#080808] dark:bg-[#080808] shadow-[0_0_40px_rgba(200,255,0,0.06)]">
+<div>
+<!-- Brand -->
+<div class="px-8 mb-12">
+<h1 class="text-2xl font-black text-primary tracking-tighter font-headline">IRON ATHLETE</h1>
+<p class="font-label text-[10px] text-white/30 tracking-[0.2em] mt-1 uppercase">V2026.01</p>
+</div>
+<!-- User Profile -->
+<div class="px-8 mb-10 flex flex-col items-center">
+<div class="relative w-20 h-20 mb-4 p-1 rounded-full border-2 border-primary group">
+<img alt="Arjun" class="w-full h-full object-cover rounded-full grayscale hover:grayscale-0 transition-all duration-500" data-alt="portrait of a focused professional athlete with sharp features and short hair in dramatic low-key studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8JXZ9GznUlMF5DKLS4u3yAAZV5QqEEFH9Pyq9wwP1ZFUsp-hQOO3wM8VS17kUU0Zk_hpdq6QC80dn60Rf2FSZlFyRvLcvay1r93EgIT8Ta2wzPKWjvIUjdZxlU-vSJuKGIChycVMnoYY8N9IzHEGQk0mucaRaCrzD4Tv0WheIGl2b2VeaBiaFF4gNqvu0DVDuY1LVXm5Xwxc1KjWy1Q_BcGavUpys6xVoTufnOd_Ghb6ChUYvWz3MxXbX979Cp-MQAC5gaC_lPefh"/>
+</div>
+<h2 class="font-headline text-lg font-bold tracking-tight">Arjun</h2>
+<div class="mt-1 px-2 py-0.5 bg-primary/10 border border-primary/20 text-primary font-label text-[10px] tracking-wider uppercase">
+                    Iron Athlete Lv.12
+                </div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col space-y-1">
+<a class="flex items-center space-x-4 py-3 text-primary border-l-4 border-primary bg-white/5 pl-4 font-nav font-bold tracking-tighter uppercase transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="speed">speed</span>
+<span class="text-sm">Performance</span>
+</a>
+<a class="flex items-center space-x-4 py-3 text-white/40 hover:text-white pl-4 font-nav font-bold tracking-tighter uppercase transition-all hover:bg-white/5 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors" data-icon="fitness_center">fitness_center</span>
+<span class="text-sm">Workout Log</span>
+</a>
+<a class="flex items-center space-x-4 py-3 text-white/40 hover:text-white pl-4 font-nav font-bold tracking-tighter uppercase transition-all hover:bg-white/5 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors" data-icon="rebase_edit">rebase_edit</span>
+<span class="text-sm">Recovery</span>
+</a>
+<a class="flex items-center space-x-4 py-3 text-white/40 hover:text-white pl-4 font-nav font-bold tracking-tighter uppercase transition-all hover:bg-white/5 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors" data-icon="query_stats">query_stats</span>
+<span class="text-sm">Telemetry</span>
+</a>
+<a class="flex items-center space-x-4 py-3 text-white/40 hover:text-white pl-4 font-nav font-bold tracking-tighter uppercase transition-all hover:bg-white/5 group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors" data-icon="settings">settings</span>
+<span class="text-sm">Settings</span>
+</a>
+</nav>
+</div>
+<div class="px-8 space-y-6">
+<div class="p-4 bg-surface-container-low border border-white/5 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-12 h-12 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-xl group-hover:bg-primary/20 transition-all"></div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-label text-[10px] text-white/40 tracking-widest uppercase">STREAK</span>
+<span class="material-symbols-outlined text-primary text-xs" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div class="font-headline text-2xl font-bold tracking-tighter">🔥 47 days</div>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary font-headline font-bold text-sm tracking-widest uppercase hover:shadow-[0_0_20px_rgba(200,255,0,0.4)] transition-all magnetic-hover">
+                START SESSION
+            </button>
+</div>
+</aside>
+<!-- MAIN CONTENT -->
+<main class="ml-64 min-h-screen">
+<!-- TOP BAR -->
+<header class="fixed top-0 right-0 left-64 h-20 px-10 flex items-center justify-between z-30 bg-[#080808]/80 backdrop-blur-xl">
+<div>
+<h2 class="font-headline text-2xl font-bold tracking-tight">Good morning, Arjun 👋</h2>
+<p class="font-label text-[10px] text-primary tracking-[0.2em] mt-0.5 uppercase">Thursday • Leg Day • 3 exercises planned</p>
+</div>
+<div class="flex items-center space-x-6">
+<div class="flex items-center space-x-4 bg-surface-container-high px-4 py-2 border border-white/5">
+<span class="material-symbols-outlined text-white/60 text-lg" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-primary text-lg" data-icon="bolt">bolt</span>
+<span class="material-symbols-outlined text-white/60 text-lg" data-icon="account_circle">account_circle</span>
+</div>
+<div class="font-label text-xs text-primary/80 tracking-widest">SYSTEM_LOG</div>
+</div>
+</header>
+<div class="pt-32 px-10 pb-20 space-y-10">
+<!-- HERO WORKOUT CARD -->
+<section class="relative h-96 w-full flex overflow-hidden border border-white/5 bg-surface-container-low">
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent z-10"></div>
+<img alt="Gym focus" class="absolute right-0 top-0 h-full w-2/3 object-cover grayscale opacity-40 mix-blend-lighten" data-alt="dramatic low angle shot of heavy metal weight plates in a dark atmospheric gym with cinematic smoke and green rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK39CAbUVPxFfzsgYvznjQaJRqS-RZDpIQ0Xw9OEnrzwbwIPZWZZh36BW0tDlbdnZyUQNFhM8NhiTN0qdoJgfpfbo2IF4EODbLllAXpmPn1EXg1UMUdpnRN1v_M8ao2Pt4z7Hn5DICFuuYK5A-6PaxrXBA7Yc_fVfpk0Zq6v1sSLPzoT94pONoyChf52onER2zfHTmudSHNNh6r7j55ZSET3eloBCk04_eUxpxdsTZwSa-EVRqK0tzrXx8NjdmjuLzgwEoaCXYLGHK"/>
+<div class="relative z-20 p-12 flex flex-col justify-between h-full w-full">
+<div>
+<div class="flex space-x-3 mb-6">
+<span class="px-3 py-1 bg-white/5 border border-white/10 font-label text-[10px] tracking-widest uppercase text-white/60">Intermediate</span>
+<span class="px-3 py-1 bg-white/5 border border-white/10 font-label text-[10px] tracking-widest uppercase text-white/60">Gym</span>
+<span class="px-3 py-1 bg-white/5 border border-white/10 font-label text-[10px] tracking-widest uppercase text-white/60">4 exercises</span>
+</div>
+<h1 class="font-headline text-8xl font-black tracking-tighter uppercase leading-[0.8] mb-4">HEAVY<br/><span class="text-primary">LEG DAY</span></h1>
+<div class="flex items-center space-x-4 mt-8">
+<div class="relative w-12 h-12">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-white/10" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-primary" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-dasharray="125" stroke-dashoffset="125" stroke-width="4"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center font-label text-[10px] font-bold">0/4</span>
+</div>
+<span class="font-label text-xs tracking-widest text-white/40">COMPLETION STATUS</span>
+</div>
+</div>
+<button class="w-fit px-12 py-5 bg-primary text-on-primary font-headline font-bold text-xl tracking-tighter flex items-center group transition-all magnetic-hover">
+                        START WORKOUT <span class="material-symbols-outlined ml-4 group-hover:translate-x-2 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- STATS GRID -->
+<section class="grid grid-cols-4 gap-6">
+<!-- Volume -->
+<div class="bg-surface-container p-6 border border-white/5 relative group">
+<span class="font-label text-[10px] text-white/40 tracking-widest absolute top-6 right-6">VOL. KG</span>
+<p class="text-white/60 text-xs font-medium mb-1">Total Volume</p>
+<h3 class="font-headline text-3xl font-bold tracking-tighter">12,400 kg</h3>
+<div class="mt-4 h-12 flex items-end space-x-1">
+<div class="flex-1 bg-primary/20 h-4 group-hover:h-8 transition-all duration-500"></div>
+<div class="flex-1 bg-primary/20 h-6 group-hover:h-12 transition-all duration-500 delay-75"></div>
+<div class="flex-1 bg-primary/40 h-8 group-hover:h-6 transition-all duration-500 delay-100"></div>
+<div class="flex-1 bg-primary/60 h-12 group-hover:h-10 transition-all duration-500 delay-150"></div>
+<div class="flex-1 bg-primary h-10 group-hover:h-12 transition-all duration-500 delay-200"></div>
+</div>
+</div>
+<!-- Calories -->
+<div class="bg-surface-container p-6 border border-white/5 relative">
+<span class="font-label text-[10px] text-white/40 tracking-widest absolute top-6 right-6">METABOLIC</span>
+<p class="text-white/60 text-xs font-medium mb-1">Calories Burned</p>
+<h3 class="font-headline text-3xl font-bold tracking-tighter">0 <span class="text-lg text-white/30">/ 680 kcal</span></h3>
+<div class="mt-6 w-full h-1 bg-white/5 overflow-hidden">
+<div class="w-1/12 h-full bg-tertiary"></div>
+</div>
+</div>
+<!-- Streak -->
+<div class="bg-surface-container p-6 border border-white/5 relative">
+<span class="font-label text-[10px] text-white/40 tracking-widest absolute top-6 right-6">CONSISTENCY</span>
+<p class="text-white/60 text-xs font-medium mb-1">Current Streak</p>
+<h3 class="font-headline text-3xl font-bold tracking-tighter">🔥 47 Days</h3>
+<p class="font-label text-[9px] text-primary tracking-widest mt-2 uppercase">Top 2% of Athletes</p>
+</div>
+<!-- Weekly Workouts -->
+<div class="bg-surface-container p-6 border border-white/5 relative">
+<span class="font-label text-[10px] text-white/40 tracking-widest absolute top-6 right-6">WEEKLY GOAL</span>
+<p class="text-white/60 text-xs font-medium mb-1">Workouts Done</p>
+<h3 class="font-headline text-3xl font-bold tracking-tighter">3 / 5</h3>
+<div class="mt-4 flex space-x-2">
+<div class="w-3 h-3 bg-primary"></div>
+<div class="w-3 h-3 bg-primary"></div>
+<div class="w-3 h-3 bg-primary"></div>
+<div class="w-3 h-3 border border-white/20"></div>
+<div class="w-3 h-3 border border-white/20"></div>
+</div>
+</div>
+</section>
+<!-- TWO COLUMN AREA -->
+<section class="grid grid-cols-12 gap-10">
+<!-- LEFT: MUSCLE MAP -->
+<div class="col-span-7 bg-surface-container-low p-10 border border-white/5 flex flex-col">
+<div class="flex justify-between items-start mb-10">
+<div>
+<h4 class="font-headline text-4xl font-bold tracking-tighter uppercase">Muscle Fatigue Map</h4>
+<p class="font-label text-[10px] text-white/40 tracking-widest uppercase mt-1">Real-time Biometric Analysis</p>
+</div>
+<div class="flex space-x-6 font-label text-[10px] tracking-widest">
+<div class="flex items-center space-x-2">
+<span class="w-2 h-2 bg-primary"></span>
+<span class="uppercase">Fresh</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="w-2 h-2 bg-orange-500"></span>
+<span class="uppercase">Active</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="w-2 h-2 bg-tertiary"></span>
+<span class="uppercase">Recovering</span>
+</div>
+</div>
+</div>
+<div class="flex justify-center items-center h-96 space-x-20">
+<!-- Front View Placeholder UI -->
+<div class="relative w-40 h-full flex flex-col items-center group cursor-crosshair">
+<div class="absolute inset-0 bg-primary/5 blur-3xl rounded-full scale-50 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="w-32 h-full flex flex-col space-y-2 opacity-80">
+<div class="w-full h-8 bg-white/5"></div> <!-- Head -->
+<div class="w-full h-24 bg-orange-500/40"></div> <!-- Torso -->
+<div class="flex space-x-2 h-32"> <!-- Arms -->
+<div class="w-8 bg-white/10"></div>
+<div class="flex-1 bg-white/10"></div>
+<div class="w-8 bg-white/10"></div>
+</div>
+<div class="flex space-x-2 h-full"> <!-- Legs -->
+<div class="flex-1 bg-primary/60 shadow-[0_0_15px_rgba(200,255,0,0.3)]"></div>
+<div class="flex-1 bg-primary/60 shadow-[0_0_15px_rgba(200,255,0,0.3)]"></div>
+</div>
+</div>
+<span class="font-label text-[10px] text-white/20 mt-4 tracking-widest uppercase">FRONT_SCAN_V1</span>
+</div>
+<!-- Back View Placeholder UI -->
+<div class="relative w-40 h-full flex flex-col items-center group cursor-crosshair">
+<div class="w-32 h-full flex flex-col space-y-2 opacity-80">
+<div class="w-full h-8 bg-white/5"></div>
+<div class="w-full h-24 bg-tertiary/40"></div> <!-- Lower Back/Glutes -->
+<div class="flex space-x-2 h-32">
+<div class="w-8 bg-white/10"></div>
+<div class="flex-1 bg-white/10"></div>
+<div class="w-8 bg-white/10"></div>
+</div>
+<div class="flex space-x-2 h-full">
+<div class="flex-1 bg-primary/40"></div>
+<div class="flex-1 bg-primary/40"></div>
+</div>
+</div>
+<span class="font-label text-[10px] text-white/20 mt-4 tracking-widest uppercase">BACK_SCAN_V1</span>
+</div>
+</div>
+</div>
+<!-- RIGHT: RECENT PRs -->
+<div class="col-span-5 flex flex-col space-y-6">
+<div class="bg-surface-container p-8 border border-white/5 flex flex-col justify-between h-full">
+<div>
+<div class="flex justify-between items-center mb-10">
+<h4 class="font-headline text-3xl font-bold tracking-tighter uppercase">Recent PRs</h4>
+<span class="material-symbols-outlined text-error" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="space-y-4">
+<!-- PR Item -->
+<div class="group flex items-center justify-between p-4 bg-white/5 hover:bg-white/10 transition-all border-l-2 border-transparent hover:border-error">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 flex items-center justify-center bg-error/10 text-error">
+<span class="material-symbols-outlined text-xl" data-icon="fitness_center">fitness_center</span>
+</div>
+<div>
+<p class="font-headline text-lg font-bold tracking-tight">Squat</p>
+<p class="font-label text-[10px] text-white/40 uppercase">100kg × 5 reps</p>
+</div>
+</div>
+<div class="bg-error text-surface font-label text-[9px] font-black px-2 py-1 uppercase tracking-tighter">NEW PR</div>
+</div>
+<!-- PR Item -->
+<div class="group flex items-center justify-between p-4 bg-white/5 border-l-2 border-transparent">
+<div class="flex items-center space-x-4 opacity-50">
+<div class="w-10 h-10 flex items-center justify-center bg-white/10 text-white/60">
+<span class="material-symbols-outlined text-xl" data-icon="fitness_center">fitness_center</span>
+</div>
+<div>
+<p class="font-headline text-lg font-bold tracking-tight">Deadlift</p>
+<p class="font-label text-[10px] text-white/40 uppercase">140kg × 2 reps</p>
+</div>
+</div>
+<div class="font-label text-[10px] text-white/20 uppercase">2 days ago</div>
+</div>
+<!-- PR Item -->
+<div class="group flex items-center justify-between p-4 bg-white/5 border-l-2 border-transparent">
+<div class="flex items-center space-x-4 opacity-50">
+<div class="w-10 h-10 flex items-center justify-center bg-white/10 text-white/60">
+<span class="material-symbols-outlined text-xl" data-icon="fitness_center">fitness_center</span>
+</div>
+<div>
+<p class="font-headline text-lg font-bold tracking-tight">Bench Press</p>
+<p class="font-label text-[10px] text-white/40 uppercase">85kg × 8 reps</p>
+</div>
+</div>
+<div class="font-label text-[10px] text-white/20 uppercase">1 week ago</div>
+</div>
+</div>
+</div>
+<a class="mt-10 group flex items-center text-primary font-label text-xs tracking-[0.2em] uppercase hover:underline" href="#">
+                            View Performance History <span class="material-symbols-outlined ml-2 group-hover:ml-4 transition-all" data-icon="arrow_right_alt">arrow_right_alt</span>
+</a>
+</div>
+</div>
+</section>
+<!-- BOTTOM MINI CALENDAR -->
+<section class="bg-surface-container-high p-8 border border-white/5">
+<div class="flex items-center justify-between mb-8">
+<h5 class="font-headline text-xl font-bold tracking-tight uppercase">Activity Forecast</h5>
+<div class="flex space-x-2">
+<button class="w-8 h-8 flex items-center justify-center bg-white/5 hover:bg-white/10"><span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center bg-white/5 hover:bg-white/10"><span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-4">
+<div class="flex flex-col items-center p-4 bg-white/5 opacity-40">
+<span class="font-label text-[10px] text-white/40 uppercase mb-2">SUN</span>
+<span class="font-headline text-xl font-bold">12</span>
+<div class="mt-4 w-1 h-1 rounded-full bg-white/20"></div>
+</div>
+<div class="flex flex-col items-center p-4 bg-white/5 opacity-40">
+<span class="font-label text-[10px] text-white/40 uppercase mb-2">MON</span>
+<span class="font-headline text-xl font-bold">13</span>
+<div class="mt-4 w-1 h-1 rounded-full bg-primary shadow-[0_0_8px_rgba(200,255,0,0.6)]"></div>
+</div>
+<div class="flex flex-col items-center p-4 bg-white/5 opacity-40">
+<span class="font-label text-[10px] text-white/40 uppercase mb-2">TUE</span>
+<span class="font-headline text-xl font-bold">14</span>
+<div class="mt-4 w-1 h-1 rounded-full bg-primary shadow-[0_0_8px_rgba(200,255,0,0.6)]"></div>
+</div>
+<div class="flex flex-col items-center p-4 bg-white/5 opacity-40">
+<span class="font-label text-[10px] text-white/40 uppercase mb-2">WED</span>
+<span class="font-headline text-xl font-bold">15</span>
+<div class="mt-4 w-1 h-1 rounded-full bg-primary shadow-[0_0_8px_rgba(200,255,0,0.6)]"></div>
+</div>
+<div class="flex flex-col items-center p-6 bg-primary/10 border border-primary/40 relative">
+<div class="absolute inset-0 bg-primary/5 blur-xl"></div>
+<span class="font-label text-[10px] text-primary uppercase mb-2 relative z-10">THU</span>
+<span class="font-headline text-2xl font-black text-primary relative z-10">16</span>
+<div class="mt-4 w-2 h-2 rounded-full bg-primary relative z-10 animate-pulse"></div>
+</div>
+<div class="flex flex-col items-center p-4 bg-white/5">
+<span class="font-label text-[10px] text-white/40 uppercase mb-2">FRI</span>
+<span class="font-headline text-xl font-bold">17</span>
+<div class="mt-4 w-1 h-1 rounded-full bg-white/10"></div>
+</div>
+<div class="flex flex-col items-center p-4 bg-white/5">
+<span class="font-label text-[10px] text-white/40 uppercase mb-2">SAT</span>
+<span class="font-headline text-xl font-bold">18</span>
+<div class="mt-4 w-1 h-1 rounded-full bg-white/10"></div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- FAB (Suppressed on Dashboard as per shell rules, but including for complete logic visualization if needed) -->
+</body></html>

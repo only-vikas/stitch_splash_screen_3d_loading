@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;700;900&amp;family=DM+Sans:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;700&amp;family=Space+Grotesk:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#0e0e0e",
+              "primary-fixed-dim": "#bbef00",
+              "on-error-container": "#ffd2c8",
+              "on-surface": "#ffffff",
+              "surface": "#0e0e0e",
+              "on-secondary-fixed-variant": "#6300e1",
+              "on-primary-fixed-variant": "#516900",
+              "background": "#0e0e0e",
+              "on-tertiary-container": "#004d57",
+              "on-secondary": "#290067",
+              "secondary-fixed-dim": "#cfb9ff",
+              "on-primary-fixed": "#394b00",
+              "on-secondary-fixed": "#410099",
+              "tertiary-container": "#00e3fd",
+              "on-tertiary-fixed-variant": "#005762",
+              "on-error": "#450900",
+              "tertiary": "#81ecff",
+              "surface-container-lowest": "#000000",
+              "inverse-primary": "#4f6700",
+              "surface-bright": "#2c2c2c",
+              "secondary-fixed": "#dbc9ff",
+              "surface-tint": "#f3ffcc",
+              "inverse-on-surface": "#565554",
+              "primary-dim": "#bbef00",
+              "on-surface-variant": "#adaaaa",
+              "error-dim": "#d53d18",
+              "secondary-container": "#6d12f2",
+              "on-background": "#ffffff",
+              "on-primary-container": "#485e00",
+              "tertiary-fixed": "#00e3fd",
+              "tertiary-fixed-dim": "#00d4ec",
+              "primary": "#f3ffcc",
+              "error": "#ff7351",
+              "outline": "#777575",
+              "secondary": "#ad89ff",
+              "on-secondary-container": "#f5ecff",
+              "surface-container-low": "#131313",
+              "inverse-surface": "#fcf8f8",
+              "surface-container-highest": "#262626",
+              "surface-container": "#1a1919",
+              "primary-container": "#c7fe00",
+              "primary-fixed": "#c7fe00",
+              "error-container": "#b92902",
+              "on-primary": "#4f6700",
+              "secondary-dim": "#884cff",
+              "outline-variant": "#494847",
+              "surface-container-high": "#201f1f",
+              "on-tertiary": "#005762",
+              "surface-variant": "#262626",
+              "tertiary-dim": "#00d4ec",
+              "on-tertiary-fixed": "#003840"
+            },
+            fontFamily: {
+              "headline": ["Clash Display"],
+              "body": ["DM Sans"],
+              "label": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .bg-noise {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.04;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(200, 255, 0, 0.1);
+        }
+        .magnetic-hover:hover {
+            transform: translate(2px, -2px);
+            box-shadow: -4px 4px 0px 0px #c7fe00;
+        }
+        .xp-bar-glow {
+            box-shadow: 0 0 20px rgba(200, 255, 0, 0.3);
+        }
+        .metal-emboss {
+            background: linear-gradient(145deg, #121212, #080808);
+            box-shadow: inset 2px 2px 5px rgba(255,255,255,0.05), inset -2px -2px 5px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#080808]/80 backdrop-blur-xl flex justify-between items-center px-8 py-4 w-full shadow-[0_1px_0_0_rgba(200,255,0,0.1)] shadow-[0_0_40px_rgba(200,255,0,0.05)]">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black italic text-[#C8FF00] tracking-tight font-['Clash_Display'] uppercase">FORGEFIT</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-['JetBrains_Mono'] uppercase text-xs tracking-widest text-white/60 hover:text-[#C8FF00] transition-all duration-300" href="#">Dashboard</a>
+<a class="font-['JetBrains_Mono'] uppercase text-xs tracking-widest text-white/60 hover:text-[#C8FF00] transition-all duration-300" href="#">Workouts</a>
+<a class="font-['JetBrains_Mono'] uppercase text-xs tracking-widest text-[#C8FF00] scale-105 transition-all duration-300" href="#">Achievements</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="bg-white/5 px-4 py-2 border-b border-white/10 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-[#C8FF00]">search</span>
+<input class="bg-transparent border-none text-[10px] font-label focus:ring-0 w-32 uppercase tracking-tighter" placeholder="SEARCH TELEMETRY..." type="text"/>
+</div>
+<span class="material-symbols-outlined text-white/60 hover:text-[#C8FF00] cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-[#C8FF00] cursor-pointer">person</span>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="h-screen w-72 fixed left-0 top-0 bg-[#0F0F0F] border-r border-white/5 flex flex-col py-10 px-6 space-y-8 z-40 hidden lg:flex">
+<div class="pt-12 mb-8">
+<div class="flex items-center gap-4 p-4 glass-panel border-l-4 border-[#C8FF00]">
+<img alt="Athlete" class="w-12 h-12 grayscale" data-alt="High contrast portrait of a professional athlete in a futuristic neon-lit gym setting, dramatic shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcYuJ4K59CLUg0EbH1kMvwrwlvkNzvv17_SwbQ9zOVvDAl0DlFeSSPXjwON2f-n5iGgKQO0FqXJUs1G42RdPhxIzJ9s-mex3ciEo8_UGHpIdzZj-bHMP_eozlrNrj6O0QZr53pYyHIzfTJ0u54Ssh2NNg_YIT9tBijj_sPWRkrcRDR1YpVSoIBifmwJYsManbmKz-XQ02_coS2rbfUH6GRIbs70zJrDg80_0AVovNhxh7NE0_YUg7BliEKBXrReRdmAgZZYcwFnZOZ"/>
+<div>
+<p class="font-['JetBrains_Mono'] font-bold text-[#C8FF00] text-xs">ATHLETE_001</p>
+<p class="font-['JetBrains_Mono'] text-[10px] text-white/40 uppercase tracking-widest">Elite Status</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="group flex items-center gap-4 py-3 px-4 text-white/40 hover:bg-[#C8FF00]/10 hover:text-[#C8FF00] transition-colors font-['JetBrains_Mono'] uppercase text-xs tracking-widest" href="#">
+<span class="material-symbols-outlined text-lg">grid_view</span>
+<span class="group-hover:translate-x-1 duration-200">Dashboard</span>
+</a>
+<a class="group flex items-center gap-4 py-3 px-4 text-white/40 hover:bg-[#C8FF00]/10 hover:text-[#C8FF00] transition-colors font-['JetBrains_Mono'] uppercase text-xs tracking-widest" href="#">
+<span class="material-symbols-outlined text-lg">fitness_center</span>
+<span class="group-hover:translate-x-1 duration-200">Workouts</span>
+</a>
+<a class="group flex items-center gap-4 py-3 px-4 text-white/40 hover:bg-[#C8FF00]/10 hover:text-[#C8FF00] transition-colors font-['JetBrains_Mono'] uppercase text-xs tracking-widest" href="#">
+<span class="material-symbols-outlined text-lg">calendar_today</span>
+<span class="group-hover:translate-x-1 duration-200">Planner</span>
+</a>
+<a class="group flex items-center gap-4 py-3 px-4 bg-white/5 text-[#C8FF00] border-r-4 border-[#C8FF00] font-bold font-['JetBrains_Mono'] uppercase text-xs tracking-widest" href="#">
+<span class="material-symbols-outlined text-lg">military_tech</span>
+<span class="group-hover:translate-x-1 duration-200">Achievements</span>
+</a>
+<a class="group flex items-center gap-4 py-3 px-4 text-white/40 hover:bg-[#C8FF00]/10 hover:text-[#C8FF00] transition-colors font-['JetBrains_Mono'] uppercase text-xs tracking-widest" href="#">
+<span class="material-symbols-outlined text-lg">psychology</span>
+<span class="group-hover:translate-x-1 duration-200">AI Coach</span>
+</a>
+</nav>
+<div class="mt-auto">
+<button class="w-full bg-[#C8FF00] text-[#4f6700] font-black py-4 tracking-tighter hover:shadow-[0_0_20px_#C8FF00] transition-all active:scale-95 uppercase text-sm">
+                START SESSION
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-72 pt-24 pb-12 px-8 min-h-screen relative overflow-hidden">
+<div class="bg-noise fixed inset-0 pointer-events-none"></div>
+<!-- HERO SECTION: USER LEVEL CARD -->
+<section class="mb-12 relative">
+<div class="metal-emboss p-8 lg:p-12 border border-white/5 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="font-['JetBrains_Mono'] text-[10px] text-white/20 tracking-[0.5em] uppercase">SYSTEM.STATUS: ACTIVE</span>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-6">
+<div>
+<h2 class="font-['Clash_Display'] text-6xl lg:text-8xl font-black text-white leading-none tracking-tighter mb-2">IRON ATHLETE</h2>
+<div class="flex items-center gap-4">
+<span class="bg-[#C8FF00] text-surface px-4 py-1 font-['JetBrains_Mono'] font-black text-xl italic tracking-tighter">LEVEL 12</span>
+<span class="font-['JetBrains_Mono'] text-white/40 text-sm tracking-widest">RANK: TOP 0.4% GLOBAL</span>
+</div>
+</div>
+<div class="text-right">
+<p class="font-['JetBrains_Mono'] text-[#C8FF00] text-2xl font-bold mb-1">2,840 / 3,500 XP</p>
+<p class="font-['JetBrains_Mono'] text-white/40 text-xs uppercase tracking-widest">To Level 13</p>
+</div>
+</div>
+<!-- GIANT XP BAR -->
+<div class="w-full h-4 bg-white/5 relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-[#C8FF00] w-[81%] xp-bar-glow relative">
+<div class="absolute top-0 right-0 bottom-0 w-8 bg-gradient-to-r from-transparent to-white/30 skew-x-12 translate-x-4"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- CATEGORIES FILTER -->
+<section class="mb-12 flex flex-wrap gap-3">
+<button class="px-6 py-2 bg-[#C8FF00] text-surface font-['JetBrains_Mono'] text-xs font-bold tracking-widest uppercase">All</button>
+<button class="px-6 py-2 bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition-all font-['JetBrains_Mono'] text-xs tracking-widest uppercase">Strength</button>
+<button class="px-6 py-2 bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition-all font-['JetBrains_Mono'] text-xs tracking-widest uppercase">Consistency</button>
+<button class="px-6 py-2 bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition-all font-['JetBrains_Mono'] text-xs tracking-widest uppercase">Volume</button>
+<button class="px-6 py-2 bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition-all font-['JetBrains_Mono'] text-xs tracking-widest uppercase">Milestones</button>
+<button class="px-6 py-2 bg-white/5 text-white/60 hover:text-white hover:bg-white/10 transition-all font-['JetBrains_Mono'] text-xs tracking-widest uppercase">Social</button>
+</section>
+<!-- ACHIEVEMENT BADGE GRID -->
+<section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6 mb-20">
+<!-- Unlocked Badge -->
+<div class="glass-panel p-6 flex flex-col items-center justify-center text-center group magnetic-hover transition-all">
+<div class="w-24 h-24 rounded-full bg-gradient-to-tr from-[#C8FF00] to-surface-container flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(200,255,0,0.2)] border border-[#C8FF00]/30">
+<span class="material-symbols-outlined text-4xl text-surface font-bold" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+<h4 class="font-['JetBrains_Mono'] text-white text-[10px] uppercase font-bold tracking-tighter mb-1">STRENGTH GOD</h4>
+<p class="text-[9px] text-white/40 font-['JetBrains_Mono']">DEADLIFT 3X BW</p>
+</div>
+<!-- Unlocked Badge -->
+<div class="glass-panel p-6 flex flex-col items-center justify-center text-center group magnetic-hover transition-all">
+<div class="w-24 h-24 rounded-full bg-gradient-to-tr from-[#7B2FFF] to-surface-container flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(123,47,255,0.2)] border border-[#7B2FFF]/30">
+<span class="material-symbols-outlined text-4xl text-white font-bold" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<h4 class="font-['JetBrains_Mono'] text-white text-[10px] uppercase font-bold tracking-tighter mb-1">THE SPEEDSTER</h4>
+<p class="text-[9px] text-white/40 font-['JetBrains_Mono']">MAX HEART RATE REACHED</p>
+</div>
+<!-- Locked Badge -->
+<div class="bg-surface-container-high/50 p-6 flex flex-col items-center justify-center text-center opacity-30 relative grayscale border border-white/5">
+<div class="absolute inset-0 flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-white text-3xl">lock</span>
+</div>
+<div class="w-24 h-24 rounded-full bg-white/10 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-4xl text-white/40">military_tech</span>
+</div>
+<h4 class="font-['JetBrains_Mono'] text-white text-[10px] uppercase font-bold tracking-tighter mb-1">100 SESSIONS</h4>
+<p class="text-[9px] text-white/40 font-['JetBrains_Mono']">UNLOCKED AT LVL 15</p>
+</div>
+<!-- Unlocked Badge -->
+<div class="glass-panel p-6 flex flex-col items-center justify-center text-center group magnetic-hover transition-all">
+<div class="w-24 h-24 rounded-full bg-gradient-to-tr from-[#00E5FF] to-surface-container flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(0,229,255,0.2)] border border-[#00E5FF]/30">
+<span class="material-symbols-outlined text-4xl text-surface font-bold" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<h4 class="font-['JetBrains_Mono'] text-white text-[10px] uppercase font-bold tracking-tighter mb-1">ZEN MASTER</h4>
+<p class="text-[9px] text-white/40 font-['JetBrains_Mono']">7 DAY STRETCH STREAK</p>
+</div>
+<!-- Locked Badge -->
+<div class="bg-surface-container-high/50 p-6 flex flex-col items-center justify-center text-center opacity-30 relative grayscale border border-white/5">
+<div class="absolute inset-0 flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-white text-3xl">lock</span>
+</div>
+<div class="w-24 h-24 rounded-full bg-white/10 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-4xl text-white/40">trophy</span>
+</div>
+<h4 class="font-['JetBrains_Mono'] text-white text-[10px] uppercase font-bold tracking-tighter mb-1">MARATHONER</h4>
+<p class="text-[9px] text-white/40 font-['JetBrains_Mono']">RUN 42.2KM SINGLE SESSION</p>
+</div>
+<!-- Unlocked Badge -->
+<div class="glass-panel p-6 flex flex-col items-center justify-center text-center group magnetic-hover transition-all">
+<div class="w-24 h-24 rounded-full bg-gradient-to-tr from-[#FF3131] to-surface-container flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(255,49,49,0.2)] border border-[#FF3131]/30">
+<span class="material-symbols-outlined text-4xl text-white font-bold" style="font-variation-settings: 'FILL' 1;">whatshot</span>
+</div>
+<h4 class="font-['JetBrains_Mono'] text-white text-[10px] uppercase font-bold tracking-tighter mb-1">CALORIE BURNER</h4>
+<p class="text-[9px] text-white/40 font-['JetBrains_Mono']">BURNED 100K KCAL TOTAL</p>
+</div>
+</section>
+<!-- LEADERBOARD SECTION -->
+<section>
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-['Clash_Display'] text-4xl font-black text-white uppercase tracking-tighter italic">This Month's Top Lifters</h3>
+<span class="font-['JetBrains_Mono'] text-[10px] text-[#C8FF00] tracking-widest border border-[#C8FF00]/20 px-3 py-1 bg-[#C8FF00]/5 uppercase">LIVE DATA FEED</span>
+</div>
+<!-- Podium Design -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end mb-16">
+<!-- Rank 2 -->
+<div class="lg:col-span-3 flex flex-col items-center">
+<div class="mb-4 text-center">
+<img alt="Rank 2" class="w-20 h-20 grayscale border-2 border-white/20 p-1 mb-2" data-alt="Athletic man in functional training gear, dramatic monochrome style, focused expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9q2_6ufVztXknplCMs-5Ndi58GKpVeNTHW1Aas5EaRfXp6OQPoFfu-_owr-1_-7f7e60ErqUpknDFciXNce5tAssw83HzWg6X4tXQykvjKRAOYuzKniwBQMHdqQV0RRV0hs6A7nyTzxut8goIEXw5Relkg3mM2pNjl6kkYr3Lx4n-LY7eSWLUuZslBd3x-XhZP_RqKjIABvB5O7eptM9A0-9Xl6fAz5c7-P6FTopfUdz3-rMKNzVs9ohxcSO84et2vT153k9jP1fO"/>
+<p class="font-['JetBrains_Mono'] text-white/80 font-bold uppercase text-xs">JAX_04</p>
+<p class="font-['JetBrains_Mono'] text-[#C8FF00] text-[10px]">14,220 XP</p>
+</div>
+<div class="w-full h-32 bg-white/5 border-t-2 border-white/10 flex items-center justify-center relative">
+<span class="font-['Clash_Display'] text-6xl font-black text-white/10 italic">2</span>
+</div>
+</div>
+<!-- Rank 1 (Elevated) -->
+<div class="lg:col-span-4 flex flex-col items-center">
+<div class="mb-6 text-center">
+<div class="relative inline-block">
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-3xl">👑</span>
+<img alt="Rank 1" class="w-28 h-28 border-4 border-[#C8FF00] p-1 mb-3" data-alt="Elite professional powerlifter in cyberpunk arena, vibrant lighting, ultra detailed athlete portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDq8tWnwFthBsGcj1eOEZHf09oxi1_HkQpfMPd-ysPO_aX7YQcxVk6RFndax-A8iNTp9YQ19evCnSvaOxL_iGpTU72GVp7G7GqXP60wJHeTheo2tgP0CRMnOjtzV2FXNN2SlYYoY2s9esLgy3R-CPwiizcEAqU5YgMOjS-q20wFLOW4iCFQ0G-tnPmq85bDsHa8VmJ4CtkySCVFH4I6Stzwh3f0TKR8CAKaGukUt34w-a4SEDmsIGjezAr58trfxuLuloxMX9vZxOiH"/>
+</div>
+<p class="font-['JetBrains_Mono'] text-[#C8FF00] font-black uppercase text-base tracking-widest">CYBER_BEAST</p>
+<p class="font-['JetBrains_Mono'] text-white text-xs">18,500 XP</p>
+</div>
+<div class="w-full h-48 bg-[#C8FF00]/10 border-t-4 border-[#C8FF00] flex items-center justify-center relative shadow-[0_0_40px_rgba(200,255,0,0.1)]">
+<span class="font-['Clash_Display'] text-9xl font-black text-[#C8FF00]/20 italic">1</span>
+</div>
+</div>
+<!-- Rank 3 -->
+<div class="lg:col-span-3 flex flex-col items-center">
+<div class="mb-4 text-center">
+<img alt="Rank 3" class="w-20 h-20 grayscale border-2 border-white/20 p-1 mb-2" data-alt="Female crossfit athlete in dark training studio, moody lighting, sweat glistening, high contrast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZo_FEa0zTBvBxh8AyTExm6ottpNNFq8JCCU2VFtYUGPcR0EamMHmfq5A55r9UtdFc1GcDFWlOFc3-Sb9ZKrGcUkSyVAIQcrD6XwhggIwgKvr7SxZnW_uyYQXk_J_ZGJ0N9NaTVcbg77uv1OUy11tKo5esGL40DA0yYtuvbDuGp98suFjHdBUSUy4xb9EfenMgvxJj5HkWUkmq5mz5g1iquQ5hw0RwtHaE3M5dlg4C96FI9wMCs_IEdIQsYNwbvFWcmk4pVc6vUruB"/>
+<p class="font-['JetBrains_Mono'] text-white/80 font-bold uppercase text-xs">NOVA_CORE</p>
+<p class="font-['JetBrains_Mono'] text-[#C8FF00] text-[10px]">12,890 XP</p>
+</div>
+<div class="w-full h-24 bg-white/5 border-t-2 border-white/10 flex items-center justify-center relative">
+<span class="font-['Clash_Display'] text-5xl font-black text-white/10 italic">3</span>
+</div>
+</div>
+</div>
+<!-- List View (4+) -->
+<div class="space-y-4">
+<div class="flex items-center gap-6 p-4 glass-panel border-l-2 border-white/10 group hover:border-[#C8FF00] transition-all">
+<span class="font-['JetBrains_Mono'] text-white/20 text-xl font-black w-8">04</span>
+<img alt="User" class="w-10 h-10 grayscale" data-alt="Athlete avatar icon, minimalist sports photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz6xPxwFLZtigdLGZrSq_XsxBiW0de_metvMMQIpCOfVvEaukVE2GRwoAmNCvylAzu3KUXyLmfp6Rv3RDBFaeneWU9pXYxmQJ2q1ykf-NZTKhYUSymXPncfBcQIOy2seAxkANSmFAaEUD_BOnkbDN5wJNdXgepPZL6r_ciuW7D8NCf0Xj7s1A_e4cfOwizPg5fY4H8-gIKCs16Qvhrwrqs3CHE5iBal8zNzJxVAE8vGQGT-AGmpRKoaM9GnSLIDNC_yLAAVtqiO_vq"/>
+<div class="flex-1">
+<h5 class="font-['JetBrains_Mono'] text-white text-xs font-bold uppercase tracking-widest">GHOST_TRAINER</h5>
+<p class="text-[10px] text-white/40 uppercase">Powerlifting Category</p>
+</div>
+<div class="text-right">
+<p class="font-['JetBrains_Mono'] text-white text-sm font-bold">11,400 XP</p>
+<div class="w-24 h-1 bg-white/10 mt-1 overflow-hidden">
+<div class="h-full bg-white/40 w-3/4"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-6 p-4 glass-panel border-l-2 border-white/10 group hover:border-[#C8FF00] transition-all">
+<span class="font-['JetBrains_Mono'] text-white/20 text-xl font-black w-8">05</span>
+<img alt="User" class="w-10 h-10 grayscale" data-alt="Athlete avatar icon, minimalist sports photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKR0xDZcq7VbOIgRo8Y8oor42MCHkguzLBVvJCoH9Lf2Jqp4P4acGiMLCquv1BDJRc2v_5XniU4whdo1nAbkHbz-fXGPuf3nQ0-v-mw8fxeuMTxbhJlZTr8QHUDsyU6L5ShEKJqaIqg9KR7DeNGyZxncCn_IgWc5Q_BhFTC6rxpWcHncDyn7vOLQw4QGzKMisrI5r2yvmHpQaORJsgowFW3-LZrQ9oUsLD4_3RR0TLuK0DV94QuSufy33aYJ31Ph2b1FZoy9pjer-I"/>
+<div class="flex-1">
+<h5 class="font-['JetBrains_Mono'] text-white text-xs font-bold uppercase tracking-widest">VALKYRIE_99</h5>
+<p class="text-[10px] text-white/40 uppercase">Endurance Elite</p>
+</div>
+<div class="text-right">
+<p class="font-['JetBrains_Mono'] text-white text-sm font-bold">9,210 XP</p>
+<div class="w-24 h-1 bg-white/10 mt-1 overflow-hidden">
+<div class="h-full bg-white/40 w-2/3"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-6 p-4 glass-panel border-l-2 border-white/10 group hover:border-[#C8FF00] transition-all">
+<span class="font-['JetBrains_Mono'] text-white/20 text-xl font-black w-8">06</span>
+<img alt="User" class="w-10 h-10 grayscale" data-alt="Athlete avatar icon, minimalist sports photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzoDrWPbCAgv3eWBzoaIfFzLAt4wdVOXc9mWZXhSbmfNEOSZnlK5PWSBVaFCKuLZDS4FJ79AEmhTRgBXq3AOUbW6WVb8T-eXSEAROakOvfpUffyZA_nokcwiTKX2swheiXoyvZmAGNzDfo8w5V252WugOnNlSDGSfsBaVMcUUviTnDsqw9iEMiDvjY8hJvrbqOsvikCw2aq03kepjroJSNIR2alckL_TMSjOqIRABaLeSM96lE0Qr8Y25Dnr7YCSlU2EL54_kavtlp"/>
+<div class="flex-1">
+<h5 class="font-['JetBrains_Mono'] text-white text-xs font-bold uppercase tracking-widest">RECOV_KING</h5>
+<p class="text-[10px] text-white/40 uppercase">Consistency Specialist</p>
+</div>
+<div class="text-right">
+<p class="font-['JetBrains_Mono'] text-white text-sm font-bold">8,800 XP</p>
+<div class="w-24 h-1 bg-white/10 mt-1 overflow-hidden">
+<div class="h-full bg-white/40 w-1/2"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Mobile Navigation Bottom -->
+<nav class="fixed bottom-0 w-full lg:hidden glass-panel flex justify-around py-4 z-50">
+<a class="text-white/60 hover:text-[#C8FF00] flex flex-col items-center" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-[8px] font-label mt-1 uppercase">Stats</span>
+</a>
+<a class="text-white/60 hover:text-[#C8FF00] flex flex-col items-center" href="#">
+<span class="material-symbols-outlined">fitness_center</span>
+<span class="text-[8px] font-label mt-1 uppercase">Train</span>
+</a>
+<a class="text-[#C8FF00] flex flex-col items-center" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<span class="text-[8px] font-label mt-1 uppercase">Rewards</span>
+</a>
+<a class="text-white/60 hover:text-[#C8FF00] flex flex-col items-center" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[8px] font-label mt-1 uppercase">Me</span>
+</a>
+</nav>
+</body></html>

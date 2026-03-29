@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ForgeFit | Access the Kinetic Void</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed-dim": "#cfb9ff",
+              "on-secondary": "#290067",
+              "primary-container": "#c7fe00",
+              "on-primary-container": "#485e00",
+              "outline-variant": "#494847",
+              "on-secondary-container": "#f5ecff",
+              "background": "#0e0e0e",
+              "surface-container-highest": "#262626",
+              "on-surface": "#ffffff",
+              "primary-fixed-dim": "#bbef00",
+              "inverse-primary": "#4f6700",
+              "surface-bright": "#2c2c2c",
+              "surface-container-high": "#201f1f",
+              "tertiary-fixed-dim": "#00d4ec",
+              "on-primary": "#4f6700",
+              "outline": "#777575",
+              "error-dim": "#d53d18",
+              "surface-dim": "#0e0e0e",
+              "on-surface-variant": "#adaaaa",
+              "on-primary-fixed-variant": "#516900",
+              "on-tertiary-container": "#004d57",
+              "on-tertiary": "#005762",
+              "on-tertiary-fixed-variant": "#005762",
+              "on-secondary-fixed": "#410099",
+              "on-error": "#450900",
+              "surface-container-lowest": "#000000",
+              "secondary-fixed": "#dbc9ff",
+              "primary": "#f3ffcc",
+              "surface-variant": "#262626",
+              "tertiary-dim": "#00d4ec",
+              "secondary": "#ad89ff",
+              "primary-fixed": "#c7fe00",
+              "surface-container": "#1a1919",
+              "primary-dim": "#bbef00",
+              "error-container": "#b92902",
+              "tertiary-container": "#00e3fd",
+              "surface-tint": "#f3ffcc",
+              "surface": "#0e0e0e",
+              "surface-container-low": "#131313",
+              "on-background": "#ffffff",
+              "error": "#ff7351",
+              "tertiary-fixed": "#00e3fd",
+              "on-secondary-fixed-variant": "#6300e1",
+              "tertiary": "#81ecff",
+              "inverse-surface": "#fcf8f8",
+              "on-error-container": "#ffd2c8",
+              "secondary-container": "#6d12f2",
+              "on-primary-fixed": "#394b00",
+              "inverse-on-surface": "#565554",
+              "on-tertiary-fixed": "#003840",
+              "secondary-dim": "#884cff"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        background-color: #080808;
+        color: #ffffff;
+        font-family: 'Inter', sans-serif;
+        overflow-x: hidden;
+      }
+      .noise-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        pointer-events: none;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+      .clash-display {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 0.9;
+      }
+      .glass-input {
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(20px);
+        border: none;
+        border-bottom: 1px solid rgba(200, 255, 0, 0.2);
+        transition: all 0.3s ease;
+      }
+      .glass-input:focus {
+        outline: none;
+        border-bottom-color: #C8FF00;
+        box-shadow: 0 4px 20px -10px rgba(200, 255, 0, 0.3);
+      }
+      .btn-wipe {
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+      }
+      .btn-wipe::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: #C8FF00;
+        transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        z-index: -1;
+      }
+      .btn-wipe:hover::before {
+        transform: translateX(100%);
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #080808;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #262626;
+      }
+    </style>
+</head>
+<body class="selection:bg-primary-container selection:text-on-primary-container">
+<div class="noise-overlay"></div>
+<main class="min-h-screen flex flex-col md:flex-row overflow-hidden">
+<!-- LEFT PANEL: Atmospheric Scene -->
+<section class="relative w-full md:w-1/2 h-64 md:h-auto overflow-hidden flex items-center justify-center bg-surface-container-lowest">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/20 via-transparent to-primary/10 mix-blend-screen"></div>
+<img alt="Athletic Atmosphere" class="w-full h-full object-cover opacity-40 grayscale" data-alt="Cinematic low-key gym interior with floating dust particles, volumetric violet and lime green studio lighting, highly atmospheric and moody" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoxgpmIc2ybSRIW51kWVj3fAZlnI3i9tb_2UP_scyL3yYyDnB8rG4iO6MyDub5_6z_IgSYo4sAOMi8PL6FaDmKhzD0HPzEg27Xx0vH9qWZuvmN-YO89qlxEEuybtxlZIVrzQUuFcT5I3C7BvO7ByE44q1yWrTBTNC-E_r90BD-zQxIsjTOQp9cEPfN1M0AxU0MdWLmJA7kDkIJlsDpKyiYituzn4IyuQ0Oy3AACCcUz-mxrw2wny3KvgpfpNAvy029IJRVkunxroSn"/>
+</div>
+<!-- Floating Dumbbell Visual (Abstract representation) -->
+<div class="relative z-10 text-center px-12">
+<div class="mb-12 inline-block">
+<span class="material-symbols-outlined text-8xl md:text-[12rem] text-primary/80 animate-pulse drop-shadow-[0_0_50px_rgba(200,255,0,0.3)]" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+<h2 class="clash-display text-4xl md:text-7xl uppercase mb-6">
+                    THE ONLY BAD<br/>
+<span class="text-primary italic">WORKOUT</span> IS THE<br/>
+                    ONE THAT DIDN'T<br/>
+                    HAPPEN.
+                </h2>
+<p class="font-label text-xs tracking-[0.3em] text-white/40 uppercase">V2026.01 // PRECISION ENGINEERED</p>
+</div>
+<!-- Kinetic Blur Blobs -->
+<div class="absolute top-1/4 -left-20 w-96 h-96 bg-secondary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-primary/10 rounded-full blur-[120px]"></div>
+</section>
+<!-- RIGHT PANEL: Auth Forms -->
+<section class="w-full md:w-1/2 bg-[#0F0F0F] relative z-20 flex flex-col items-center justify-center px-8 md:px-20 py-20 min-h-screen overflow-y-auto custom-scrollbar">
+<div class="w-full max-w-md">
+<!-- Brand Anchor -->
+<div class="mb-16 flex items-center justify-between">
+<h1 class="clash-display text-4xl text-primary tracking-tighter">FORGEFIT</h1>
+<div class="font-label text-[10px] text-white/30 border border-white/10 px-3 py-1">ATHLETE_OS_LOGIN</div>
+</div>
+<!-- Tabs -->
+<div class="flex gap-12 mb-12 relative border-b border-white/5">
+<button class="clash-display text-xl uppercase pb-4 relative group">
+                        Login
+                        <div class="absolute bottom-0 left-0 w-full h-[2px] bg-primary"></div>
+</button>
+<button class="clash-display text-xl uppercase pb-4 text-white/20 hover:text-white transition-colors duration-300 relative group">
+                        Sign Up
+                        <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-500"></div>
+</button>
+</div>
+<!-- Login Form (Visible by Default) -->
+<div class="space-y-8" id="login-form">
+<div>
+<h3 class="clash-display text-5xl uppercase mb-2">Welcome back</h3>
+<p class="text-on-surface-variant font-body text-sm">Resuming athletic sequence v.2026</p>
+</div>
+<form class="space-y-6">
+<div class="space-y-1">
+<label class="font-label text-[10px] uppercase text-white/40 tracking-widest ml-1">ATHLETE_ID (Email)</label>
+<input class="w-full glass-input p-4 font-body text-sm uppercase tracking-wider text-white" placeholder="NAME@VOID.COM" type="email"/>
+</div>
+<div class="space-y-1">
+<label class="font-label text-[10px] uppercase text-white/40 tracking-widest ml-1">ENCRYPTION (Password)</label>
+<input class="w-full glass-input p-4 font-body text-sm tracking-widest text-white" placeholder="••••••••••••" type="password"/>
+</div>
+<div class="flex items-center justify-between pt-2">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 bg-transparent border-white/20 rounded-none checked:bg-primary checked:border-primary focus:ring-0" type="checkbox"/>
+<span class="font-label text-[10px] uppercase text-white/40 group-hover:text-white transition-colors">Remember identity</span>
+</label>
+<a class="font-label text-[10px] uppercase text-primary/60 hover:text-primary transition-colors" href="#">Recovery key?</a>
+</div>
+<button class="w-full bg-primary-fixed text-on-primary h-16 clash-display text-xl uppercase tracking-widest hover:shadow-[0_0_30px_rgba(200,255,0,0.3)] transition-all duration-300 flex items-center justify-center gap-4 group">
+                            Forge Ahead
+                            <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</button>
+</form>
+<div class="pt-8 flex items-center gap-4">
+<div class="h-[1px] flex-1 bg-white/5"></div>
+<span class="font-label text-[9px] text-white/20 uppercase">Network authentication</span>
+<div class="h-[1px] flex-1 bg-white/5"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="border border-white/10 h-12 flex items-center justify-center gap-2 font-label text-[10px] uppercase text-white/60 hover:bg-white/5 hover:text-white transition-all">
+<img alt="Google" class="w-4 grayscale invert brightness-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTkuDUgiQUgTW6lyXX_KC4Si2kkO4_tcPp0kGuodUzzYz8oup8-FB0wj3fXjLLu0H8B04soSStrZqMf_2QaO5M39ZKn19Ajz8UODuXCpHAPk29ggGYVZlMciNgnDPv-3x1-cam_hGdZI7WuVVyLjIZ3Obkxsbmdz8Tn6hOYeLk19L5nJ2TByaL8vbvq24HZQCY7F5MTplKIQ1IFP8C_uczuPQTWWsuTuEAznHp9F50fEOghtcZrMKBECyL8DCmk4ih-WZFp3NFh4-v"/>
+                            Google
+                        </button>
+<button class="border border-white/10 h-12 flex items-center justify-center gap-2 font-label text-[10px] uppercase text-white/60 hover:bg-white/5 hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">terminal</span>
+                            Terminal
+                        </button>
+</div>
+</div>
+<!-- Sign Up Goal Selection (Placeholder Layout for Content Depth) -->
+<div class="hidden mt-12 space-y-6" id="signup-goals">
+<h4 class="font-label text-[10px] uppercase text-primary/80 tracking-[0.2em]">Select Primary Directive</h4>
+<div class="grid grid-cols-1 gap-4">
+<div class="p-4 border border-primary/20 bg-primary/5 flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-weight="fill">fitness_center</span>
+<div>
+<p class="clash-display uppercase text-sm">Hypertrophy</p>
+<p class="text-[10px] text-white/40 uppercase">Maximum muscle volume</p>
+</div>
+</div>
+<div class="w-4 h-4 rounded-full border border-primary flex items-center justify-center">
+<div class="w-2 h-2 bg-primary rounded-full"></div>
+</div>
+</div>
+<div class="p-4 border border-white/10 hover:border-primary/40 transition-colors flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white/40 group-hover:text-primary transition-colors">bolt</span>
+<div>
+<p class="clash-display uppercase text-sm">Incinerate</p>
+<p class="text-[10px] text-white/40 uppercase">Optimized fat oxidation</p>
+</div>
+</div>
+<div class="w-4 h-4 rounded-full border border-white/10"></div>
+</div>
+<div class="p-4 border border-white/10 hover:border-primary/40 transition-colors flex items-center justify-between group cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white/40 group-hover:text-primary transition-colors">speed</span>
+<div>
+<p class="clash-display uppercase text-sm">Endurance</p>
+<p class="text-[10px] text-white/40 uppercase">Sustained kinetic output</p>
+</div>
+</div>
+<div class="w-4 h-4 rounded-full border border-white/10"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Anchor -->
+<footer class="absolute bottom-8 left-8 right-8 flex justify-between items-end">
+<div class="space-y-1">
+<p class="font-label text-[10px] text-white/20 uppercase">©2026 FORGEFIT</p>
+<p class="font-label text-[10px] text-white/20 uppercase tracking-[0.3em]">Precision Engineered. Zero Compromise.</p>
+</div>
+<div class="flex gap-6">
+<a class="font-label text-[9px] uppercase text-white/20 hover:text-primary transition-colors" href="#">Privacy_Protocol</a>
+<a class="font-label text-[9px] uppercase text-white/20 hover:text-primary transition-colors" href="#">Neural_Support</a>
+</div>
+</footer>
+</section>
+</main>
+<!-- Overlay Decoration -->
+<div class="fixed top-0 right-0 p-8 z-50 pointer-events-none">
+<div class="flex flex-col items-end gap-2">
+<div class="w-32 h-[1px] bg-primary/20"></div>
+<div class="w-16 h-[1px] bg-primary/40"></div>
+<div class="w-48 h-[1px] bg-primary/10"></div>
+</div>
+</div>
+</body></html>
