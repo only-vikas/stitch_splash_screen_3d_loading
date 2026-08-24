@@ -3,8 +3,7 @@
 **Cinematic 3D Personal Workout Management System**  
 *A premium fitness operating system built for serious athletes.*
 
-![ForgeFit Banner](https://via.placeholder.com/1200x400/0A0A0C/C8FF00?text=ForgeFit+-+Athlete+OS)  
-*(Replace with actual project screenshot or live demo GIF)*
+
 
 ## Overview
 
